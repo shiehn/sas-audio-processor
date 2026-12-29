@@ -38,6 +38,7 @@ def _project_root() -> Path:
 
 
 class TestSigtermCleanup:
+    @pytest.mark.skipif(sys.platform == "win32", reason="POSIX signal delivery semantics")
     def test_sigterm_during_inflight_temp_cleans_up(self, tmp_path):
         """Spawn a child that registers a temp then loops; SIGTERM it; assert
         the temp gets unlinked by the signal handler before the child exits."""
@@ -98,6 +99,7 @@ class TestSigtermCleanup:
             "SIGTERM handler should have unlinked the in-flight temp before exit"
         )
 
+    @pytest.mark.skipif(sys.platform == "win32", reason="POSIX signal delivery semantics")
     def test_sigint_also_cleans_up(self, tmp_path):
         """Same as above but for SIGINT (Ctrl-C / dev path)."""
         temp_file = tmp_path / "inflight-sigint.wav.tmp.test"

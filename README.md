@@ -26,25 +26,54 @@ This is the primary use case — use these audio tools directly from Claude Code
 
 ### 1. Install DeclarAgent
 
+Download a pre-built binary for macOS, Linux, or Windows from [DeclarAgent Releases](https://github.com/shiehn/DeclarAgent/releases/latest) and place it on your `PATH`.
+
+Or install from source with Go (1.25+):
+
 ```bash
 go install github.com/shiehn/declaragent@latest
+export PATH="$PATH:$(go env GOPATH)/bin"
 ```
 
 ### 2. Install sas-audio-processor
 
+**Option A — Pre-built standalone binary (macOS, Linux, Windows):**
+
+Download the archive for your platform (`sas-processor-macos-arm64.tar.gz`, `sas-processor-macos-x86_64.tar.gz`, `sas-processor-linux-x86_64.tar.gz`, or `sas-processor-windows-x86_64.zip`) from [GitHub Releases](https://github.com/shiehn/sas-audio-processor/releases/latest), extract it, and add the extracted `sas-processor` directory to your `PATH`.
+
+**Option B — From Python source (macOS, Linux, Windows):**
+
 ```bash
-# From source
 git clone https://github.com/shiehn/sas-audio-processor.git
 cd sas-audio-processor
+
+# macOS / Linux (on Linux, install libsndfile1 first if needed)
 python3 -m venv venv && source venv/bin/activate
+pip install --upgrade pip "setuptools>=61.0,<81"
 pip install -r requirements.txt && pip install -e .
 ```
 
-Or use the pre-built binary (macOS only):
+```powershell
+# Windows (PowerShell)
+python -m venv venv
+.\venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip "setuptools>=61.0,<81"
+pip install -r requirements.txt
+pip install -e .
+```
+
+Ensure the directory containing `sas-processor` (`venv/bin` on macOS/Linux, `venv\Scripts` on Windows) is on your `PATH` (or symlinked into `/usr/local/bin` / `~/.local/bin`) so `declaragent` can invoke it.
+
+**Option C — Build a standalone binary locally:**
 
 ```bash
+# macOS / Linux
 ./build.sh
-# Binary at dist/sas-processor/sas-processor
+```
+
+```powershell
+# Windows (PowerShell)
+.\build.ps1
 ```
 
 ### 3. Add MCP config
@@ -56,7 +85,7 @@ Add to `~/.claude/settings.json`:
   "mcpServers": {
     "sas-audio": {
       "command": "declaragent",
-      "args": ["--plans-dir", "/path/to/sas-audio-processor/plans"]
+      "args": ["mcp", "--plans", "/path/to/sas-audio-processor/plans"]
     }
   }
 }
@@ -88,7 +117,7 @@ Add to `claude_desktop_config.json`:
   "mcpServers": {
     "sas-audio": {
       "command": "declaragent",
-      "args": ["--plans-dir", "/path/to/sas-audio-processor/plans"]
+      "args": ["mcp", "--plans", "/path/to/sas-audio-processor/plans"]
     }
   }
 }

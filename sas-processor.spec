@@ -16,6 +16,10 @@ Build commands:
 import sys
 from pathlib import Path
 
+from PyInstaller.utils.hooks import collect_data_files
+
+IS_WINDOWS = sys.platform == 'win32'
+
 # Get the spec file directory
 spec_dir = Path(SPECPATH)
 
@@ -23,7 +27,11 @@ a = Analysis(
     [str(spec_dir / 'src' / 'sas_processor' / 'cli.py')],
     pathex=[str(spec_dir / 'src')],
     binaries=[],
-    datas=[],
+    datas=(
+        collect_data_files('basic_pitch')
+        + collect_data_files('librosa')
+        + collect_data_files('resampy')
+    ),
     hiddenimports=[
         # Librosa and dependencies
         'librosa',
@@ -62,6 +70,8 @@ a = Analysis(
         # MIDI extraction
         'basic_pitch',
         'basic_pitch.inference',
+        # Required at runtime by resampy<0.4.3
+        'pkg_resources',
     ],
     hookspath=[],
     hooksconfig={},
@@ -78,7 +88,6 @@ a = Analysis(
         'docutils',
         'pygments',
         'pytest',
-        'setuptools',
         'wheel',
         'pip',
     ],
@@ -96,7 +105,7 @@ exe = EXE(
     name='sas-processor',
     debug=False,
     bootloader_ignore_signals=False,
-    strip=True,
+    strip=not IS_WINDOWS,
     upx=True,
     console=True,
     disable_windowed_traceback=False,
@@ -110,7 +119,7 @@ coll = COLLECT(
     exe,
     a.binaries,
     a.datas,
-    strip=True,
+    strip=not IS_WINDOWS,
     upx=True,
     upx_exclude=[],
     name='sas-processor',

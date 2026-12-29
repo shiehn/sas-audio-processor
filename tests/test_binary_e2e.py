@@ -9,6 +9,7 @@ These tests spawn the actual binary as a subprocess and verify:
 
 import json
 import subprocess
+import sys
 from pathlib import Path
 from typing import Optional
 
@@ -23,7 +24,8 @@ from tests.fixtures import create_test_wav_from_sample
 def get_binary_path() -> Optional[Path]:
     """Get the path to the compiled binary, or None if it doesn't exist."""
     project_root = Path(__file__).parent.parent
-    binary = project_root / "dist" / "sas-processor" / "sas-processor"
+    exe_name = "sas-processor.exe" if sys.platform == "win32" else "sas-processor"
+    binary = project_root / "dist" / "sas-processor" / exe_name
     return binary if binary.exists() else None
 
 

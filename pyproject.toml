@@ -1,10 +1,10 @@
 [build-system]
-requires = ["setuptools>=61.0", "wheel"]
+requires = ["setuptools>=61.0,<81", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "sas-processor"
-version = "2.0.0"
+version = "2.1.0"
 description = "Audio processor for beat detection and bar-aligned trimming"
 readme = "README.md"
 requires-python = ">=3.9"
@@ -21,6 +21,7 @@ dependencies = [
     "pedalboard>=0.9.0",
     "pyloudnorm>=0.1",
     "basic-pitch>=0.3",
+    "setuptools>=61.0,<81",  # resampy<0.4.3 (required by basic-pitch) imports pkg_resources at runtime
 ]
 
 [project.optional-dependencies]

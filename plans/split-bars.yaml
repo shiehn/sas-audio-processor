@@ -20,6 +20,6 @@ inputs:
     default: "4"
 steps:
   - id: split_bars
-    run: sas-processor split-bars --input "${{inputs.input}}" --output-dir "${{inputs.output_dir}}" --bpm "${{inputs.bpm}}" --bars-per-chunk "${{inputs.bars_per_chunk}}" --meter "${{inputs.meter}}" --json 2>/dev/null || true
+    run: sas-processor split-bars --input "${{inputs.input}}" --output-dir "${{inputs.output_dir}}" --bpm "${{inputs.bpm}}" --bars-per-chunk "${{inputs.bars_per_chunk}}" --meter "${{inputs.meter}}" --json
     outputs:
       result: stdout

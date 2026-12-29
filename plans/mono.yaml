@@ -9,6 +9,6 @@ inputs:
     required: true
 steps:
   - id: mono
-    run: sas-processor mono --input "${{inputs.input}}" --output "${{inputs.output}}" --json 2>/dev/null || true
+    run: sas-processor mono --input "${{inputs.input}}" --output "${{inputs.output}}" --json
     outputs:
       result: stdout

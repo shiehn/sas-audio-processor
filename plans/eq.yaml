@@ -19,6 +19,6 @@ inputs:
     default: "1.0"
 steps:
   - id: eq
-    run: sas-processor eq --input "${{inputs.input}}" --output "${{inputs.output}}" --freq "${{inputs.freq}}" --gain-db "${{inputs.gain_db}}" --q "${{inputs.q}}" --json 2>/dev/null || true
+    run: sas-processor eq --input "${{inputs.input}}" --output "${{inputs.output}}" --freq "${{inputs.freq}}" --gain-db "${{inputs.gain_db}}" --q "${{inputs.q}}" --json
     outputs:
       result: stdout

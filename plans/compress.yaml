@@ -25,6 +25,6 @@ inputs:
     default: "100"
 steps:
   - id: compress
-    run: sas-processor compress --input "${{inputs.input}}" --output "${{inputs.output}}" --threshold "${{inputs.threshold}}" --ratio "${{inputs.ratio}}" --attack "${{inputs.attack}}" --release "${{inputs.release}}" --json 2>/dev/null || true
+    run: sas-processor compress --input "${{inputs.input}}" --output "${{inputs.output}}" --threshold "${{inputs.threshold}}" --ratio "${{inputs.ratio}}" --attack "${{inputs.attack}}" --release "${{inputs.release}}" --json
     outputs:
       result: stdout

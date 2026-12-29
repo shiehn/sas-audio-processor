@@ -6,6 +6,6 @@ inputs:
     required: true
 steps:
   - id: loudness
-    run: sas-processor loudness --input "${{inputs.input}}" --json 2>/dev/null || true
+    run: sas-processor loudness --input "${{inputs.input}}" --json
     outputs:
       result: stdout

@@ -17,6 +17,6 @@ inputs:
     default: "-14"
 steps:
   - id: normalize
-    run: sas-processor normalize --input "${{inputs.input}}" --output "${{inputs.output}}" --mode "${{inputs.mode}}" --target-lufs "${{inputs.target_lufs}}" --json 2>/dev/null || true
+    run: sas-processor normalize --input "${{inputs.input}}" --output "${{inputs.output}}" --mode "${{inputs.mode}}" --target-lufs "${{inputs.target_lufs}}" --json
     outputs:
       result: stdout

@@ -6,6 +6,6 @@ inputs:
     required: true
 steps:
   - id: onset_detect
-    run: sas-processor onset-detect --input "${{inputs.input}}" --json 2>/dev/null || true
+    run: sas-processor onset-detect --input "${{inputs.input}}" --json
     outputs:
       result: stdout

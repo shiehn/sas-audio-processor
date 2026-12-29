@@ -25,14 +25,14 @@ inputs:
     default: "-1"
 steps:
   - id: normalize
-    run: sas-processor normalize --input "${{inputs.input}}" --output /tmp/sas-master-norm.wav --mode lufs --target-lufs "${{inputs.target_lufs}}" --json 2>/dev/null || true
+    run: sas-processor normalize --input "${{inputs.input}}" --output ${TMPDIR:-/tmp}/sas-master-norm.wav --mode lufs --target-lufs "${{inputs.target_lufs}}" --json
     outputs:
       result: stdout
   - id: compress
-    run: sas-processor compress --input /tmp/sas-master-norm.wav --output /tmp/sas-master-comp.wav --threshold "${{inputs.threshold}}" --ratio "${{inputs.ratio}}" --json 2>/dev/null || true
+    run: sas-processor compress --input ${TMPDIR:-/tmp}/sas-master-norm.wav --output ${TMPDIR:-/tmp}/sas-master-comp.wav --threshold "${{inputs.threshold}}" --ratio "${{inputs.ratio}}" --json
     outputs:
       result: stdout
   - id: limit
-    run: sas-processor limit --input /tmp/sas-master-comp.wav --output "${{inputs.output}}" --threshold "${{inputs.limiter_threshold}}" --json 2>/dev/null || true
+    run: sas-processor limit --input ${TMPDIR:-/tmp}/sas-master-comp.wav --output "${{inputs.output}}" --threshold "${{inputs.limiter_threshold}}" --json
     outputs:
       result: stdout

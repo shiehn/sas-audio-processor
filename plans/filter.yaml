@@ -15,6 +15,6 @@ inputs:
     required: true
 steps:
   - id: filter
-    run: sas-processor filter --input "${{inputs.input}}" --output "${{inputs.output}}" --type "${{inputs.type}}" --cutoff-hz "${{inputs.cutoff_hz}}" --json 2>/dev/null || true
+    run: sas-processor filter --input "${{inputs.input}}" --output "${{inputs.output}}" --type "${{inputs.type}}" --cutoff-hz "${{inputs.cutoff_hz}}" --json
     outputs:
       result: stdout

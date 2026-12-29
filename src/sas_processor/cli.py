@@ -100,7 +100,9 @@ def main():
 
 
 @main.command()
-def ping():
+@click.option('--json', 'json_output', is_flag=True, default=True, hidden=True,
+              help='Output as JSON (always on)')
+def ping(json_output: bool = True):
     """Health check - returns version and status."""
     emit_json({
         "type": "ping",
@@ -259,9 +261,12 @@ def time_stretch(input_path: str, output_path: str, source_bpm: float,
               help='Target loudness in LUFS (default: -14)')
 @click.option('--target-peak', type=float, default=-1.0,
               help='Target peak in dB (default: -1.0)')
+@click.option('--json', 'json_output', is_flag=True, default=True, hidden=True,
+              help='Output as JSON (always on)')
 @handle_cli_errors("NORMALIZE_ERROR")
 def normalize(input_path: str, output_path: str, mode: str,
-              target_lufs: float, target_peak: float) -> None:
+              target_lufs: float, target_peak: float,
+              json_output: bool = True) -> None:
     """Normalize audio to target loudness level."""
     _validate_input_file(input_path)
     from sas_processor.effects import normalize_audio
@@ -276,8 +281,11 @@ def normalize(input_path: str, output_path: str, mode: str,
               type=click.Path(), help='Output WAV file path')
 @click.option('--db', required=True, type=float,
               help='Gain in decibels (positive = louder, negative = quieter)')
+@click.option('--json', 'json_output', is_flag=True, default=True, hidden=True,
+              help='Output as JSON (always on)')
 @handle_cli_errors("GAIN_ERROR")
-def gain(input_path: str, output_path: str, db: float) -> None:
+def gain(input_path: str, output_path: str, db: float,
+         json_output: bool = True) -> None:
     """Apply gain (volume change) in decibels."""
     _validate_input_file(input_path)
     from sas_processor.effects import apply_gain
@@ -290,8 +298,10 @@ def gain(input_path: str, output_path: str, db: float) -> None:
               type=click.Path(exists=False), help='Input WAV file path')
 @click.option('--output', '-o', 'output_path', required=True,
               type=click.Path(), help='Output WAV file path')
+@click.option('--json', 'json_output', is_flag=True, default=True, hidden=True,
+              help='Output as JSON (always on)')
 @handle_cli_errors("MONO_ERROR")
-def mono(input_path: str, output_path: str) -> None:
+def mono(input_path: str, output_path: str, json_output: bool = True) -> None:
     """Convert stereo audio to mono."""
     _validate_input_file(input_path)
     from sas_processor.effects import to_mono
@@ -308,9 +318,11 @@ def mono(input_path: str, output_path: str) -> None:
               help='Target sample rate (e.g. 44100, 48000)')
 @click.option('--bit-depth', type=click.Choice(['16', '24', '32']), default=None,
               help='Target bit depth')
+@click.option('--json', 'json_output', is_flag=True, default=True, hidden=True,
+              help='Output as JSON (always on)')
 @handle_cli_errors("CONVERT_ERROR")
 def convert(input_path: str, output_path: str, sample_rate: int,
-            bit_depth: str) -> None:
+            bit_depth: str, json_output: bool = True) -> None:
     """Convert audio sample rate and/or bit depth."""
     _validate_input_file(input_path)
     from sas_processor.effects import convert_audio
@@ -325,8 +337,11 @@ def convert(input_path: str, output_path: str, sample_rate: int,
               type=click.Path(), help='Output WAV file path')
 @click.option('--top-db', type=float, default=30.0,
               help='Threshold in dB below peak to consider as silence (default: 30)')
+@click.option('--json', 'json_output', is_flag=True, default=True, hidden=True,
+              help='Output as JSON (always on)')
 @handle_cli_errors("SILENCE_REMOVE_ERROR")
-def silence_remove(input_path: str, output_path: str, top_db: float) -> None:
+def silence_remove(input_path: str, output_path: str, top_db: float,
+                   json_output: bool = True) -> None:
     """Trim silence from start and end of audio."""
     _validate_input_file(input_path)
     from sas_processor.effects import remove_silence
@@ -347,9 +362,12 @@ def silence_remove(input_path: str, output_path: str, top_db: float) -> None:
               help='Attack time in ms (default: 1.0)')
 @click.option('--release', type=float, default=100.0,
               help='Release time in ms (default: 100.0)')
+@click.option('--json', 'json_output', is_flag=True, default=True, hidden=True,
+              help='Output as JSON (always on)')
 @handle_cli_errors("COMPRESS_ERROR")
 def compress(input_path: str, output_path: str, threshold: float,
-             ratio: float, attack: float, release: float) -> None:
+             ratio: float, attack: float, release: float,
+             json_output: bool = True) -> None:
     """Apply dynamics compression."""
     _validate_input_file(input_path)
     from sas_processor.effects import compress_audio
@@ -368,9 +386,11 @@ def compress(input_path: str, output_path: str, threshold: float,
               help='Gain in dB (positive = boost, negative = cut)')
 @click.option('--q', type=float, default=1.0,
               help='Q factor / bandwidth (default: 1.0)')
+@click.option('--json', 'json_output', is_flag=True, default=True, hidden=True,
+              help='Output as JSON (always on)')
 @handle_cli_errors("EQ_ERROR")
 def eq(input_path: str, output_path: str, freq: float,
-       gain_db: float, q: float) -> None:
+       gain_db: float, q: float, json_output: bool = True) -> None:
     """Apply parametric EQ band."""
     _validate_input_file(input_path)
     from sas_processor.effects import apply_eq
@@ -389,9 +409,11 @@ def eq(input_path: str, output_path: str, freq: float,
               help='Damping 0.0-1.0 (default: 0.5)')
 @click.option('--wet-level', type=float, default=0.33,
               help='Wet/dry mix 0.0-1.0 (default: 0.33)')
+@click.option('--json', 'json_output', is_flag=True, default=True, hidden=True,
+              help='Output as JSON (always on)')
 @handle_cli_errors("REVERB_ERROR")
 def reverb(input_path: str, output_path: str, room_size: float,
-           damping: float, wet_level: float) -> None:
+           damping: float, wet_level: float, json_output: bool = True) -> None:
     """Apply algorithmic reverb."""
     _validate_input_file(input_path)
     from sas_processor.effects import apply_reverb
@@ -406,8 +428,11 @@ def reverb(input_path: str, output_path: str, room_size: float,
               type=click.Path(), help='Output WAV file path')
 @click.option('--threshold', type=float, default=-1.0,
               help='Limiter threshold in dB (default: -1.0)')
+@click.option('--json', 'json_output', is_flag=True, default=True, hidden=True,
+              help='Output as JSON (always on)')
 @handle_cli_errors("LIMIT_ERROR")
-def limit(input_path: str, output_path: str, threshold: float) -> None:
+def limit(input_path: str, output_path: str, threshold: float,
+          json_output: bool = True) -> None:
     """Apply brick-wall limiter."""
     _validate_input_file(input_path)
     from sas_processor.effects import apply_limiter
@@ -425,9 +450,11 @@ def limit(input_path: str, output_path: str, threshold: float) -> None:
               help='Filter type')
 @click.option('--cutoff-hz', required=True, type=float,
               help='Cutoff frequency in Hz')
+@click.option('--json', 'json_output', is_flag=True, default=True, hidden=True,
+              help='Output as JSON (always on)')
 @handle_cli_errors("FILTER_ERROR")
 def filter_cmd(input_path: str, output_path: str, filter_type: str,
-               cutoff_hz: float) -> None:
+               cutoff_hz: float, json_output: bool = True) -> None:
     """Apply high-pass or low-pass filter."""
     _validate_input_file(input_path)
     from sas_processor.effects import apply_filter
@@ -442,8 +469,11 @@ def filter_cmd(input_path: str, output_path: str, filter_type: str,
               type=click.Path(), help='Output WAV file path')
 @click.option('--semitones', required=True, type=float,
               help='Number of semitones to shift (positive = up, negative = down)')
+@click.option('--json', 'json_output', is_flag=True, default=True, hidden=True,
+              help='Output as JSON (always on)')
 @handle_cli_errors("PITCH_SHIFT_ERROR")
-def pitch_shift(input_path: str, output_path: str, semitones: float) -> None:
+def pitch_shift(input_path: str, output_path: str, semitones: float,
+                json_output: bool = True) -> None:
     """Pitch-shift audio by semitones."""
     _validate_input_file(input_path)
     from sas_processor.effects import pitch_shift_audio
@@ -456,8 +486,10 @@ def pitch_shift(input_path: str, output_path: str, semitones: float) -> None:
 @main.command('detect-key')
 @click.option('--input', '-i', 'input_path', required=True,
               type=click.Path(exists=False), help='Input WAV file path')
+@click.option('--json', 'json_output', is_flag=True, default=True, hidden=True,
+              help='Output as JSON (always on)')
 @handle_cli_errors("KEY_DETECTION_ERROR")
-def detect_key(input_path: str) -> None:
+def detect_key(input_path: str, json_output: bool = True) -> None:
     """Detect the musical key of audio."""
     _validate_input_file(input_path)
     from sas_processor.analysis import detect_musical_key
@@ -468,8 +500,10 @@ def detect_key(input_path: str) -> None:
 @main.command()
 @click.option('--input', '-i', 'input_path', required=True,
               type=click.Path(exists=False), help='Input WAV file path')
+@click.option('--json', 'json_output', is_flag=True, default=True, hidden=True,
+              help='Output as JSON (always on)')
 @handle_cli_errors("LOUDNESS_ERROR")
-def loudness(input_path: str) -> None:
+def loudness(input_path: str, json_output: bool = True) -> None:
     """Measure integrated LUFS loudness."""
     _validate_input_file(input_path)
     from sas_processor.analysis import measure_loudness
@@ -480,8 +514,10 @@ def loudness(input_path: str) -> None:
 @main.command('onset-detect')
 @click.option('--input', '-i', 'input_path', required=True,
               type=click.Path(exists=False), help='Input WAV file path')
+@click.option('--json', 'json_output', is_flag=True, default=True, hidden=True,
+              help='Output as JSON (always on)')
 @handle_cli_errors("ONSET_DETECT_ERROR")
-def onset_detect(input_path: str) -> None:
+def onset_detect(input_path: str, json_output: bool = True) -> None:
     """Detect onset times in audio."""
     _validate_input_file(input_path)
     from sas_processor.analysis import detect_onsets
@@ -499,9 +535,12 @@ def onset_detect(input_path: str) -> None:
               help='Number of bars per output chunk (default: 1)')
 @click.option('--meter', default=4, type=int,
               help='Beats per bar (default: 4)')
+@click.option('--json', 'json_output', is_flag=True, default=True, hidden=True,
+              help='Output as JSON (always on)')
 @handle_cli_errors("SPLIT_BARS_ERROR")
 def split_bars(input_path: str, output_dir: str, bpm: float,
-               bars_per_chunk: int, meter: int) -> None:
+               bars_per_chunk: int, meter: int,
+               json_output: bool = True) -> None:
     """Split audio into N-bar chunks."""
     _validate_input_file(input_path)
     from sas_processor.analysis import split_audio_bars
@@ -543,6 +582,8 @@ def split_bars(input_path: str, output_dir: str, bpm: float,
 @click.option('--volume', default=1.0, type=float,
               help='Scalar gain (0..1) applied AFTER fades and stutter. '
                    'Used for ghost hits / kick drops.')
+@click.option('--json', 'json_output', is_flag=True, default=True, hidden=True,
+              help='Output as JSON (always on)')
 @handle_cli_errors("TRIM_RANGE_ERROR")
 def trim_range_cmd(
     input_path: str,
@@ -558,6 +599,7 @@ def trim_range_cmd(
     reverse: bool,
     stutter_repeats: int,
     volume: float,
+    json_output: bool = True,
 ) -> None:
     """Extract a beat-aligned chop from a source WAV (for transition generator)."""
     _validate_input_file(input_path)
@@ -592,8 +634,11 @@ def trim_range_cmd(
               type=click.Path(exists=False), help='Input WAV file path')
 @click.option('--output', '-o', 'output_path', required=True,
               type=click.Path(), help='Output MIDI file path')
+@click.option('--json', 'json_output', is_flag=True, default=True, hidden=True,
+              help='Output as JSON (always on)')
 @handle_cli_errors("MIDI_EXTRACTION_ERROR")
-def melody_to_midi(input_path: str, output_path: str) -> None:
+def melody_to_midi(input_path: str, output_path: str,
+                   json_output: bool = True) -> None:
     """Extract melody from audio and save as MIDI."""
     _validate_input_file(input_path)
     from sas_processor.midi_extraction import extract_melody_to_midi

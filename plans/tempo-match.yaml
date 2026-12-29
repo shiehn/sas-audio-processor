@@ -12,10 +12,10 @@ inputs:
     required: true
 steps:
   - id: analyze
-    run: sas-processor analyze --input "${{inputs.input}}" --json 2>/dev/null || true
+    run: sas-processor analyze --input "${{inputs.input}}" --json
     outputs:
       result: stdout
   - id: time_stretch
-    run: sas-processor time-stretch --input "${{inputs.input}}" --output "${{inputs.output}}" --source-bpm "$(echo '${{steps.analyze.outputs.result}}' | grep -o '\"bpm\":[0-9.]*' | cut -d':' -f2)" --target-bpm "${{inputs.target_bpm}}" --json 2>/dev/null || true
+    run: sas-processor time-stretch --input "${{inputs.input}}" --output "${{inputs.output}}" --source-bpm "$(echo '${{steps.analyze.outputs.result}}' | grep -o '\"bpm\":[0-9.]*' | cut -d':' -f2)" --target-bpm "${{inputs.target_bpm}}" --json
     outputs:
       result: stdout

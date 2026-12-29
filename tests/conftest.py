@@ -3,6 +3,7 @@ Pytest configuration and shared fixtures for SAS Audio Processor tests.
 """
 
 import os
+import sys
 from pathlib import Path
 
 import pytest
@@ -36,7 +37,8 @@ def binary_path():
     Returns None if the binary doesn't exist.
     """
     project_root = Path(__file__).parent.parent
-    binary = project_root / "dist" / "sas-processor" / "sas-processor"
+    exe_name = "sas-processor.exe" if sys.platform == "win32" else "sas-processor"
+    binary = project_root / "dist" / "sas-processor" / exe_name
 
     if binary.exists():
         return str(binary)

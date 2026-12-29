@@ -21,8 +21,9 @@ source venv/bin/activate
 
 # Install dependencies
 echo "Installing dependencies..."
-pip install --upgrade pip
+pip install --upgrade pip "setuptools>=61.0,<81"
 pip install -r requirements.txt
+pip install -e .
 
 # Run PyInstaller
 echo "Building binary..."

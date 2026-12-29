@@ -6,6 +6,6 @@ inputs:
     required: true
 steps:
   - id: analyze
-    run: sas-processor analyze --input "${{inputs.input}}" --json 2>/dev/null || true
+    run: sas-processor analyze --input "${{inputs.input}}" --json
     outputs:
       result: stdout

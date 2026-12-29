@@ -13,6 +13,6 @@ inputs:
     default: "-1"
 steps:
   - id: limit
-    run: sas-processor limit --input "${{inputs.input}}" --output "${{inputs.output}}" --threshold "${{inputs.threshold}}" --json 2>/dev/null || true
+    run: sas-processor limit --input "${{inputs.input}}" --output "${{inputs.output}}" --threshold "${{inputs.threshold}}" --json
     outputs:
       result: stdout

@@ -13,10 +13,10 @@ inputs:
     default: "-14"
 steps:
   - id: normalize
-    run: sas-processor normalize --input "${{inputs.input}}" --output /tmp/sas-melody-norm.wav --mode lufs --target-lufs "${{inputs.target_lufs}}" --json 2>/dev/null || true
+    run: sas-processor normalize --input "${{inputs.input}}" --output ${TMPDIR:-/tmp}/sas-melody-norm.wav --mode lufs --target-lufs "${{inputs.target_lufs}}" --json
     outputs:
       result: stdout
   - id: melody_to_midi
-    run: sas-processor melody-to-midi --input /tmp/sas-melody-norm.wav --output "${{inputs.output}}" --json 2>/dev/null || true
+    run: sas-processor melody-to-midi --input ${TMPDIR:-/tmp}/sas-melody-norm.wav --output "${{inputs.output}}" --json
     outputs:
       result: stdout

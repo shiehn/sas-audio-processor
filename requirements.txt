@@ -5,6 +5,8 @@ click>=8.0.0,<9.0.0
 pedalboard>=0.9.0,<1.0.0
 pyloudnorm>=0.1,<1.0
 basic-pitch>=0.3,<1.0
+# resampy<0.4.3 (required by basic-pitch) imports pkg_resources at runtime
+setuptools>=61.0,<81
 
 # Development dependencies
 pytest>=7.0.0,<9.0.0

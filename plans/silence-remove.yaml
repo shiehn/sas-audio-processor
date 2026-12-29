@@ -13,6 +13,6 @@ inputs:
     default: "30"
 steps:
   - id: silence_remove
-    run: sas-processor silence-remove --input "${{inputs.input}}" --output "${{inputs.output}}" --top-db "${{inputs.top_db}}" --json 2>/dev/null || true
+    run: sas-processor silence-remove --input "${{inputs.input}}" --output "${{inputs.output}}" --top-db "${{inputs.top_db}}" --json
     outputs:
       result: stdout

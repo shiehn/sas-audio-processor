@@ -777,6 +777,52 @@ class TestErrorHandling:
             assert 'code' in err
             assert 'message' in err
 
+    def test_all_subcommands_accept_json_flag(self) -> None:
+        """Verify every CLI subcommand accepts --json (used by all plans)."""
+        from click.testing import CliRunner
+        from sas_processor import cli
+
+        runner = CliRunner()
+        for name, cmd in cli.main.commands.items():
+            option_names = {
+                opt
+                for param in cmd.params
+                for opt in getattr(param, 'opts', [])
+            }
+            assert '--json' in option_names, (
+                f"Subcommand {name!r} does not define --json"
+            )
+            result = runner.invoke(cli.main, [name, '--json'])
+            assert 'No such option: --json' not in result.output, (
+                f"Subcommand {name!r} rejected --json: {result.output}"
+            )
+
+    def test_all_plans_reference_valid_subcommands(self) -> None:
+        """Verify every plans/*.yaml is valid YAML and invokes a real subcommand."""
+        import re
+        import yaml
+        from sas_processor import cli
+
+        plans_dir = Path(__file__).resolve().parent.parent / 'plans'
+        plan_files = sorted(plans_dir.glob('*.yaml'))
+        assert len(plan_files) > 0, "Expected plan YAML files in plans/"
+
+        valid_cmds = set(cli.main.commands.keys())
+        for plan_file in plan_files:
+            data = yaml.safe_load(plan_file.read_text(encoding='utf-8'))
+            assert isinstance(data, dict), f"{plan_file.name}: invalid YAML mapping"
+            assert data.get('name'), f"{plan_file.name}: missing plan name"
+            steps = data.get('steps') or []
+            assert steps, f"{plan_file.name}: missing steps"
+            for step in steps:
+                run_cmd = step.get('run', '')
+                for match in re.finditer(r'sas-processor\s+([a-z0-9-]+)', run_cmd):
+                    subcmd = match.group(1)
+                    assert subcmd in valid_cmds, (
+                        f"{plan_file.name} step {step.get('id')!r} invokes "
+                        f"unknown subcommand {subcmd!r}"
+                    )
+
 
 if __name__ == "__main__":
     pytest.main([__file__, "-v"])

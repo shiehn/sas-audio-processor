@@ -3,6 +3,6 @@ description: Verify sas-processor is available
 inputs: {}
 steps:
   - id: ping
-    run: sas-processor ping --json 2>/dev/null || true
+    run: sas-processor ping --json
     outputs:
       result: stdout

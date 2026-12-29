@@ -12,6 +12,6 @@ inputs:
     required: true
 steps:
   - id: pitch_shift
-    run: sas-processor pitch-shift --input "${{inputs.input}}" --output "${{inputs.output}}" --semitones "${{inputs.semitones}}" --json 2>/dev/null || true
+    run: sas-processor pitch-shift --input "${{inputs.input}}" --output "${{inputs.output}}" --semitones "${{inputs.semitones}}" --json
     outputs:
       result: stdout

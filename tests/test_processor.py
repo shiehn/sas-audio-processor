@@ -1,5 +1,6 @@
 """Tests for SAS Audio Processor."""
 
+import sys
 from pathlib import Path
 
 import numpy as np
@@ -324,6 +325,10 @@ class TestProcessAudioCuePoints:
 class TestProcessAudioIOErrors:
     """Tests for I/O error handling in process_audio."""
 
+    @pytest.mark.skipif(
+        sys.platform == "win32",
+        reason="POSIX chmod permissions do not block read/dir-write on Windows",
+    )
     def test_input_file_not_readable(self, tmp_path: Path) -> None:
         """Test error when input file exists but is not readable."""
         import os
@@ -409,6 +414,10 @@ class TestProcessAudioIOErrors:
         assert "directory" in result.error.lower() or "not exist" in result.error.lower()
         assert result.error_code == "OUTPUT_ERROR"
 
+    @pytest.mark.skipif(
+        sys.platform == "win32",
+        reason="POSIX chmod permissions do not block read/dir-write on Windows",
+    )
     def test_output_directory_not_writable(self, tmp_path: Path) -> None:
         """Test error when output directory is not writable."""
         import os

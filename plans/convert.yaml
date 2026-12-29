@@ -15,6 +15,6 @@ inputs:
     required: false
 steps:
   - id: convert
-    run: sas-processor convert --input "${{inputs.input}}" --output "${{inputs.output}}"$([ -n "${{inputs.sample_rate}}" ] && echo " --sample-rate ${{inputs.sample_rate}}")$([ -n "${{inputs.bit_depth}}" ] && echo " --bit-depth ${{inputs.bit_depth}}") --json 2>/dev/null || true
+    run: sas-processor convert --input "${{inputs.input}}" --output "${{inputs.output}}"$([ -n "${{inputs.sample_rate}}" ] && echo " --sample-rate ${{inputs.sample_rate}}")$([ -n "${{inputs.bit_depth}}" ] && echo " --bit-depth ${{inputs.bit_depth}}") --json
     outputs:
       result: stdout
