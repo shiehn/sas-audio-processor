@@ -88,8 +88,6 @@ a = Analysis(
         'docutils',
         'pygments',
         'pytest',
-        'wheel',
-        'pip',
     ],
     noarchive=False,
     optimize=0,  # Don't optimize - numpy docstrings require this
